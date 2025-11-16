@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Feedback System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Barangay Feedback System</h1>
+        <p>Your Voice Matters - Help Us Serve You Better</p>
+    </header>
+
+    <main>
+        <!-- Login Section -->
+        <section>
+            <h2>Login to Your Account</h2>
+            <form action="/login" method="post">
+                <div>
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit">Login</button>
+            </form>
+            
+            <p>Don't have an account? <a href="register.html">Register here</a></p>
+        </section>
+
+        <!-- Register Section -->
+        <section>
+            <h2>Register New Account</h2>
+            <form action="/register" method="post">
+                <div>
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                
+                <div>
+                    <label for="reg-email">Email Address:</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                
+                <div>
+                    <label for="address">Barangay Address:</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                
+                <div>
+                    <label for="reg-password">Password:</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                
+                <button type="submit">Register</button>
+            </form>
+            
+            <p>Already have an account? <a href="#login">Login here</a></p>
+        </section>
+
+        <!-- User Dashboard Section -->
+        <section>
+            <h2>Welcome, Juan Dela Cruz!</h2>
+            <p>Resident of Purok 1, Barangay San Jose</p>
+            <a href="logout.html">Logout</a>
+        </section>
+
+        <!-- Submit Feedback Section -->
+        <section>
+            <h2>Submit New Feedback</h2>
+            <form action="/submit-feedback" method="post">
+                <div>
+                    <label for="category">Category:</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="infrastructure">Infrastructure</option>
+                        <option value="sanitation">Sanitation</option>
+                        <option value="security">Security</option>
+                        <option value="health">Health Services</option>
+                        <option value="community">Community Programs</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject" placeholder="Brief description of your concern" required>
+                </div>
+                
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Provide detailed information about your feedback" required></textarea>
+                </div>
+                
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </section>
+
+        <!-- User Previous Feedback Section -->
+        <section>
+            <h2>Your Previous Feedback</h2>
+            
+            <article>
+                <h3>Street Light Repair Needed</h3>
+                <p><strong>Category:</strong> Infrastructure</p>
+                <p>The street light on Main Street has been broken for 2 weeks. It's causing safety concerns for residents walking at night.</p>
+                <p><strong>Submitted:</strong> November 1, 2025</p>
+                <p><strong>Status:</strong> REVIEWED</p>
+            </article>
+            
+            <article>
+                <h3>Garbage Collection Schedule</h3>
+                <p><strong>Category:</strong> Sanitation</p>
+                <p>Please update the garbage collection schedule for our area. The current schedule is not being followed consistently.</p>
+                <p><strong>Submitted:</strong> October 28, 2025</p>
+                <p><strong>Status:</strong> RESOLVED</p>
+            </article>
+            
+            <article>
+                <h3>Basketball Court Maintenance</h3>
+                <p><strong>Category:</strong> Community Programs</p>
+                <p>The basketball court needs repair. The surface has multiple cracks and is dangerous for players.</p>
+                <p><strong>Submitted:</strong> October 25, 2025</p>
+                <p><strong>Status:</strong> PENDING</p>
+            </article>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="adminDashboard">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-header">
+                <p>Logged in as: <strong id="adminName">Admin User</strong></p>
+                <a href="#" id="adminLogout">Logout</a>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3 id="totalFeedbacks">0</h3>
+                    <p>Total Feedbacks</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingFeedbacks">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="reviewedFeedbacks">0</h3>
+                    <p>Reviewed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="resolvedFeedbacks">0</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+
+            <div class="filter-container">
+                <label for="filterCategory">Filter by Category:</label>
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Security">Security</option>
+                    <option value="Health">Health Services</option>
+                    <option value="Community">Community Programs</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="filterStatus">Filter by Status:</label>
+                <select id="filterStatus">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="reviewed">Reviewed</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div id="allFeedbacksList">
+                <!-- All feedbacks will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Barangay Feedback System. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
